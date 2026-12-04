@@ -166,6 +166,27 @@ pre.bib{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 .schools img{height:64px;width:auto}
 :root[data-theme="dark"] .schools img{background:#fff;border-radius:8px;padding:6px}
 
+.arch{margin:26px 0 0;background:#0d1420;border-radius:14px;padding:26px 24px 24px;color:#bccbdd;font-family:-apple-system,"Helvetica Neue",Arial,"PingFang SC",sans-serif;overflow-x:auto}
+.arch .ah{display:grid;grid-template-columns:auto 1fr;gap:6px 30px;align-items:end;margin-bottom:20px}
+.arch .ab b{display:block;color:#fff;font-size:28px;line-height:1.1;letter-spacing:-.3px}
+.arch .ab span{display:block;color:#ff9b38;font-weight:700;font-size:13.5px;letter-spacing:.02em;margin-top:4px}
+.arch .at b{display:block;color:#f1f5fa;font-size:19px}
+.arch .at span{display:block;color:#9db0c8;font-size:14.5px;margin-top:4px}
+.acols{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:22px;min-width:900px;position:relative}
+.acol{display:flex;flex-direction:column;position:relative}
+.acol:not(:last-child):after{content:"→";position:absolute;right:-18px;top:50%;color:#63768f;font-size:16px}
+.acol .hd{border-radius:7px;padding:7px 11px;font-weight:700;font-size:14.5px;color:#0d1420;margin-bottom:10px}
+.acol .bd{flex:1;border:1.5px solid;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.abox{background:#0f1928;border:1px solid #344456;border-radius:7px;padding:10px 11px 11px;display:flex;flex-direction:column}
+.abox h4{margin:0 0 5px;color:#f1f5fa;font-size:14.5px;line-height:1.25}
+.abox p{margin:0;font-size:12px;line-height:1.5;color:#bccbdd;flex:1}
+.abox .tg{margin-top:10px;font-weight:700;font-size:13.5px}
+.abox .tg a{color:inherit;text-decoration:none}.abox .tg a:hover{text-decoration:underline}
+.acol .ft{margin-top:auto;padding:8px 3px 2px}
+.acol .ft .k{font-weight:700;font-size:11.5px;letter-spacing:.03em;margin-bottom:6px}
+.acol .ft .v{font-size:13px;color:#d7e3ef;line-height:1.6}
+.acol .ft .v.muted{color:#9db0c8}
+
 footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 
 /* lightbox (in-page zoom) */
@@ -292,7 +313,14 @@ footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px
       <p class="en">Success rate, return, win rate, inference time and real-robot performance, together with the data, interaction and computation needed to reach them.</p>
       <p class="zh">成功率、回报、胜率、推理时间和真机表现，同时关注获得这些表现所需的数据、交互与计算成本。</p></div>
   </div>
-  <figure class="ov zoom"><img src="assets/overview.svg" alt="POInfra research architecture"></figure>
+  <div class="arch" id="arch" role="figure" aria-label="POInfra research architecture">
+    <div class="ah">
+      <div class="ab"><b>POInfra</b><span class="en">RESEARCH ARCHITECTURE</span><span class="zh">研究架构</span></div>
+      <div class="at"><b class="en">Policy Optimization for Generative Models</b><b class="zh">生成模型的策略优化</b>
+        <span class="en">Diffusion and flow policies for robot control and multi-agent decision-making</span><span class="zh">面向机器人控制与多智能体决策的扩散策略与流策略</span></div>
+    </div>
+    <div class="acols" id="acols"></div>
+  </div>
 </section>
 
 <section class="sec" id="projects">
@@ -386,6 +414,41 @@ const P=[
  {n:'DM1',a:'robot',v:'arXiv 2025',img:null,en:'MeanFlow with dispersive regularization for one-step robotic manipulation.',zh:'带分散正则化的 MeanFlow，用于一步机器人操作。',p:'https://arxiv.org/abs/2510.07865',w:'https://guowei-zou.github.io/dm1/',c:'https://github.com/Guowei-Zou/dm1-release',vid:'assets/tiles/can.mp4'},
  {n:'G2MAF',a:'ma',v:'arXiv 2026',img:'g2maf.webp',en:'Test-time Q-value gradient guidance for multi-agent flow policies.',zh:'多智能体流策略的测试时 Q 值梯度引导。',p:'https://arxiv.org/abs/2609.31286',w:'https://g2maf.github.io/',c:'https://github.com/g2maf/G2MAF'},
  {n:'MA-WAM',a:'ma',v:'arXiv 2026',img:'ma-wam.webp',en:'Multi-agent world-action modeling for test-time planning.',zh:'用于测试时规划的多智能体世界动作模型。',p:'https://arxiv.org/abs/2609.31281',w:'https://ma-wam.github.io/',c:'https://github.com/ma-wam/MA-WAM'}];
+// ===== Research architecture (edit here when new work comes in) =====
+// Each stage: title, colour, list of boxes, optional footer.
+// Each box: title, text, methods (names must match the project list above so tags link to project pages).
+const ARCH=[
+ {t:['01 Data & Tasks','01 数据与任务'],c:'#63bda3',bg:'#142b2a',boxes:[
+   {t:['Offline data','离线数据'],d:['Demonstrations<br>Multi-agent trajectories','演示数据<br>多智能体轨迹']},
+   {t:['Observations','观测'],d:['Robot state and images<br>Agent observations','机器人状态与图像<br>智能体观测']},
+   {t:['Environment interaction','环境交互'],d:['Actions and feedback<br>Rewards and transitions','动作与反馈<br>奖励与状态转移']}],
+  ft:{k:['APPLICATIONS','应用'],v:['Robot manipulation<br>Cooperative control','机器人操作<br>协作控制']}},
+ {t:['02 Pretraining','02 预训练'],c:'#56a8f5',bg:'#14263b',boxes:[
+   {t:['Representation regularization','表征正则化'],d:['Preserve representation diversity during policy pretraining','在策略预训练中保持表征多样性'],m:['D2PPO','DM1']},
+   {t:['One-step generation','一步生成'],d:['Pretrain models to generate actions in a single step','预训练一步生成动作的模型'],m:['CoFlow']}],
+  ft:{k:['PRETRAINING OBJECTIVE','预训练目标'],v:['Learn useful representations and efficient action generators.','学习有用的表征和高效的动作生成器。']}},
+ {t:['03 Policy Optimization','03 策略优化'],c:'#a497f5',bg:'#25223b',boxes:[
+   {t:['One-step generative models','一步生成模型'],d:['Optimize one-step policies','优化一步策略'],m:['OGPO']},
+   {t:['Diffusion models','扩散模型'],d:['Optimize diffusion policies','优化扩散策略'],m:['D2PPO']},
+   {t:['Multi-agent flow matching','多智能体流匹配'],d:['Optimize policies for cooperative decision-making','优化协作决策策略'],m:['MA-FPPO','TeamFlowRL']}]},
+ {t:['04 Inference','04 推理'],c:'#f2ac64',bg:'#34291f',boxes:[
+   {t:['Efficient inference','高效推理'],d:['Accelerate action generation with one-step models','用一步模型加速动作生成'],m:['DM1','OGPO']},
+   {t:['Q-guided actions','Q 值引导动作'],d:['Guide actions toward higher estimated value','把动作引向估计价值更高的方向'],m:['G2MAF']},
+   {t:['World-model optimization','世界模型优化'],d:['Optimize decisions at test time using world-model predictions','用世界模型预测在测试时优化决策'],m:['MA-WAM']}]},
+ {t:['05 Evaluation','05 评估'],c:'#70b6d6',bg:'#162c39',boxes:[
+   {t:['Task performance','任务表现'],d:['Task success rate<br>Episode return<br>Win rate','任务成功率<br>回合回报<br>胜率']},
+   {t:['Inference efficiency','推理效率'],d:['Inference time','推理时间']},
+   {t:['Real-world evaluation','真机评估'],d:['Real-robot performance<br>Task execution outcomes','真机表现<br>任务执行结果']}],
+  ft:{k:['',''],v:['Metrics depend on the task.','指标随任务而定。'],muted:1}}];
+const L=a=>`<span class="en">${a[0]}</span><span class="zh">${a[1]}</span>`;
+const WEB=Object.fromEntries(P.map(x=>[x.n,x.w]));
+document.getElementById('acols').innerHTML=ARCH.map(col=>`<div class="acol">
+ <div class="hd" style="background:${col.c}">${L(col.t)}</div>
+ <div class="bd" style="border-color:${col.c};background:${col.bg}">
+ ${col.boxes.map(b=>`<div class="abox"><h4>${L(b.t)}</h4><p>${L(b.d)}</p>${b.m?`<div class="tg" style="color:${col.c}">${b.m.map(n=>WEB[n]?`<a href="${WEB[n]}">${n}</a>`:n).join(' · ')}</div>`:''}</div>`).join('')}
+ ${col.ft?`<div class="ft">${col.ft.k[0]?`<div class="k" style="color:${col.c}">${L(col.ft.k)}</div>`:''}<div class="v${col.ft.muted?' muted':''}">${L(col.ft.v)}</div></div>`:''}
+ </div></div>`).join('');
+
 const AREA={robot:['Robot control','机器人控制'],ma:['Multi-agent','多智能体']};
 const b=(t,u,ic)=>`<a class="pill" href="${u}">${I[ic]}${t}</a>`;
 document.getElementById('cards').innerHTML=P.map(x=>`<div class="card" data-a="${x.a}">
