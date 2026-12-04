@@ -183,6 +183,13 @@ pre.bib{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 .acol .ft .k{font-weight:700;font-size:11.5px;letter-spacing:.03em;margin-bottom:6px}
 .acol .ft .v{font-size:13px;color:#d7e3ef;line-height:1.6}
 .acol .ft .v.muted{color:#9db0c8}
+.atracks{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px 22px;min-width:900px;margin-top:16px}
+.atracks .tk{grid-column:1;grid-row:1/3;align-self:center;font-weight:700;font-size:12.5px;letter-spacing:.06em;color:#9db0c8;line-height:1.5;padding-left:2px}
+.trk{border:1.5px solid;border-radius:9px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-items:center}
+.trk .tt{font-weight:700;font-size:14px}
+.trk .td{grid-column:1;font-size:12.5px;color:#bccbdd}
+.trk .tm{grid-column:2;grid-row:1/3;font-weight:700;font-size:13.5px;color:#f1f5fa;white-space:nowrap}
+.trk .tm a{color:inherit;text-decoration:none}.trk .tm a:hover{text-decoration:underline}
 
 footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 
@@ -317,6 +324,7 @@ footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px
         <span class="en">Diffusion and flow policies for robot control and multi-agent decision-making</span><span class="zh">面向机器人控制与多智能体决策的扩散策略与流策略</span></div>
     </div>
     <div class="acols" id="acols"></div>
+    <div class="atracks" id="atracks"></div>
   </div>
 </section>
 
@@ -436,6 +444,10 @@ const ARCH=[
    {t:['Inference efficiency','推理效率'],d:['Inference time','推理时间']},
    {t:['Real-world evaluation','真机评估'],d:['Real-robot performance<br>Task execution outcomes','真机表现<br>任务执行结果']}],
   ft:{k:['',''],v:['Metrics depend on the task.','指标随任务而定。'],muted:1}}];
+// Multi-agent generative-model research lines drawn under the stages. from/to = stage numbers (1-5) the line spans.
+const TRACKS=[
+ {t:['Offline reinforcement learning','离线强化学习'],d:['Learn from fixed team data; refine frozen policies at test time','从固定的团队数据中学习，并在测试时改进冻结策略'],from:2,to:4,c:'#63bda3',m:['CoFlow','G2MAF','MA-WAM']},
+ {t:['Online policy optimization','在线策略优化'],d:['Pretrain offline, then improve online','先离线预训练，再在线协同改进'],from:2,to:3,c:'#a497f5',m:['MA-FPPO','TeamFlowRL']}];
 const L=a=>`<span class="en">${a[0]}</span><span class="zh">${a[1]}</span>`;
 const WEB=Object.fromEntries(P.map(x=>[x.n,x.w]));
 document.getElementById('acols').innerHTML=ARCH.map(col=>`<div class="acol">
@@ -444,6 +456,9 @@ document.getElementById('acols').innerHTML=ARCH.map(col=>`<div class="acol">
  ${col.boxes.map(b=>`<div class="abox"><h4>${L(b.t)}</h4><p>${L(b.d)}</p>${b.m?`<div class="tg" style="color:${col.c}">${b.m.map(n=>WEB[n]?`<a href="${WEB[n]}">${n}</a>`:n).join(' · ')}</div>`:''}</div>`).join('')}
  ${col.ft?`<div class="ft">${col.ft.k[0]?`<div class="k" style="color:${col.c}">${L(col.ft.k)}</div>`:''}<div class="v${col.ft.muted?' muted':''}">${L(col.ft.v)}</div></div>`:''}
  </div></div>`).join('');
+document.getElementById('atracks').innerHTML=`<div class="tk"><span class="en">MULTI-AGENT<br>GENERATIVE MODELS</span><span class="zh">多智能体<br>生成模型</span></div>`+TRACKS.map((k,i)=>`<div class="trk" style="grid-row:${i+1};grid-column:${k.from}/${k.to+1};border-color:${k.c};background:color-mix(in srgb,${k.c} 12%,#0f1928)">
+ <div class="tt" style="color:${k.c}">${L(k.t)}</div><div class="td">${L(k.d)}</div>
+ <div class="tm">${k.m.map(n=>WEB[n]?`<a href="${WEB[n]}">${n}</a>`:n).join(' · ')}</div></div>`).join('');
 
 const AREA={robot:['Robot control','机器人控制'],ma:['Multi-agent','多智能体']};
 const b=(t,u,ic)=>`<a class="pill" href="${u}">${I[ic]}${t}</a>`;
