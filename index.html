@@ -162,9 +162,6 @@ pre.bib{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 .pc .aff{font-size:14.5px;color:var(--muted);line-height:1.45}
 .collab{font-size:16px;color:var(--muted);margin-top:18px;line-height:1.8}
 .collab b{color:var(--fg)}
-.schools{display:flex;gap:34px;align-items:center;margin-top:22px;opacity:.95}
-.schools img{height:64px;width:auto}
-:root[data-theme="dark"] .schools img{background:#fff;border-radius:8px;padding:6px}
 
 .arch{margin:26px 0 0;background:#0d1420;border-radius:14px;padding:26px 24px 24px;color:#bccbdd;font-family:-apple-system,"Helvetica Neue",Arial,"PingFang SC",sans-serif;overflow-x:auto}
 .arch .ah{display:grid;grid-template-columns:auto 1fr;gap:6px 30px;align-items:end;margin-bottom:20px}
@@ -375,7 +372,6 @@ cd d2ppo-release</pre>
       <div class="aff"><span class="en">School of Computer Science and Engineering,<br>Sun Yat-sen University</span><span class="zh">中山大学计算机学院</span></div></div></div>
   </div>
   <p class="collab"><b><span class="en">Collaborators</span><span class="zh">合作者</span></b>&nbsp; <a href="https://scholar.google.com/citations?user=UxDBK_MAAAAJ&amp;hl=en">Haitao Wang</a>, <a href="https://beiwenzhang.github.io/BeiwenZhang/">Beiwen Zhang</a>, <a href="https://cse.sysu.edu.cn/en/teacher/LiWeibing">Weibing Li</a>, <a href="https://github.com/jasonZQ-C">Zhiquan Chen</a>, Yukun Qian, Yuhang Wang, Guoxin Wang, Guojie Wang, Boning Zhang, Haonan Chen, Na Yan, Hong Hong</p>
-  <div class="schools"><img src="assets/logos/sysu.png" alt="Sun Yat-sen University"><img src="assets/logos/nus.png" alt="National University of Singapore"></div>
 </section>
 
 <section class="sec" id="cite">
@@ -493,6 +489,9 @@ setTheme(localStorage.getItem('poinfra-theme')||'light');
 
 // copy BibTeX
 document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const t=b.parentElement.querySelector('pre').innerText;navigator.clipboard.writeText(t).then(()=>{const o=b.innerHTML;b.textContent=root.dataset.lang==='zh'?'已复制':'Copied';setTimeout(()=>b.innerHTML=o,1500);});});
+
+// ?only=arch renders just the architecture figure (used to export the README image)
+if(new URLSearchParams(location.search).get('only')==='arch'){const el=document.getElementById('arch');document.body.innerHTML='';document.body.appendChild(el);document.body.style.cssText='margin:0;padding:0;background:transparent;width:1160px';el.style.margin='0';el.style.borderRadius='14px';}
 
 // top bar
 const bar=document.getElementById('bar');
