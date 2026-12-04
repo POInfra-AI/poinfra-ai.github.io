@@ -288,12 +288,18 @@ footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px
 .rel a.rc span{font-size:14.5px;color:var(--muted);line-height:1.45}
 .rel a.rc b span{font-size:inherit;color:inherit;line-height:inherit}
 @media (max-width:980px){.rel{grid-template-columns:1fr}}
+.bar .home{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;line-height:1;padding:7px 14px;border-radius:999px;border:1px solid #fff;background:#fff;color:#0B2D66;margin-left:-4px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.bar.solid .home{background:#0B2D66;border-color:#0B2D66;color:#fff;box-shadow:none}
+.bar .home:hover{text-decoration:none;opacity:.88}
+.bar .home svg{width:15px;height:15px;flex:none}
+@media (max-width:560px){.bar .home .lb{display:none}.bar .home{padding:6px 8px}}
 </style>
 </head>
 <body>
 
 <header class="bar" id="bar">
   <a class="brand" href="#top"><img src="assets/avatar.png" alt="">POInfra</a>
+  <a class="home" href="https://guowei-zou.github.io/Guowei-Zou/" title="Guowei Zou's homepage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="lb"><span class="en">Homepage</span><span class="zh">个人主页</span></span></a>
   <nav>
     <a href="#about"><span class="en">About</span><span class="zh">简介</span></a>
     <a href="#results"><span class="en">Results</span><span class="zh">结果</span></a>
@@ -456,7 +462,7 @@ footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px
   <div class="kicker"><span class="en">People</span><span class="zh">团队</span></div>
   <h2 class="en">Team</h2><h2 class="zh">团队</h2>
   <div class="team">
-    <div class="pc"><img class="ph" src="assets/people/guowei-zou.jpg" alt="Guowei Zou">
+    <div class="pc"><img class="ph" src="assets/people/guowei-zou.jpg?v=2" alt="Guowei Zou">
       <div><div class="role"><span class="en">Founder &amp; maintainer</span><span class="zh">发起人与维护者</span></div>
       <div class="who"><a href="https://guowei-zou.github.io/Guowei-Zou/">Guowei Zou</a></div>
       <div class="aff"><span class="en">Ph.D. student, Sun Yat-sen University<br>Visiting Ph.D. student, National University of Singapore</span><span class="zh">中山大学博士生<br>新加坡国立大学访问博士生</span></div></div></div>
@@ -488,7 +494,7 @@ footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px
   <p class="muted en">From AI for Science to AI for Robotics: before POInfra, Guowei Zou's research was on AI for Science (AI4SCI), combining deep learning with physics-based optical modeling for AR/VR/XR displays.</p>
   <p class="muted zh">从 AI for Science 到 AI for Robotics：在 POInfra 之前，邹国伟的研究方向是 AI for Science（AI4SCI），把深度学习与基于物理的光学建模结合起来，用于 AR/VR/XR 显示。</p>
   <div class="rel">
-    <a class="rc" href="https://guowei-zou.github.io/Guowei-Zou/"><img src="assets/people/guowei-zou.jpg" alt="" style="border-radius:50%"><div><b><span class="en">Personal homepage</span><span class="zh">个人主页</span></b><span class="en">Guowei Zou: news, publications and CV.</span><span class="zh">邹国伟：动态、论文与简历。</span></div></a>
+    <a class="rc" href="https://guowei-zou.github.io/Guowei-Zou/"><img src="assets/people/guowei-zou.jpg?v=2" alt="" style="border-radius:50%"><div><b><span class="en">Personal homepage</span><span class="zh">个人主页</span></b><span class="en">Guowei Zou: news, publications and CV.</span><span class="zh">邹国伟：动态、论文与简历。</span></div></a>
     <a class="rc" href="https://ai4sci-optics.github.io/"><img src="assets/ai4sci-icon.png" alt="" style="border-radius:8px"><div><b>AI4SCI</b><span class="en">AI for Science in Optics and XR Displays.</span><span class="zh">面向光学与 XR 显示的 AI for Science。</span></div></a>
   </div>
 </section>
