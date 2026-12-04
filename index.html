@@ -351,11 +351,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove(
 const root=document.documentElement,vid=document.getElementById('introVid');
 function setLang(l){root.dataset.lang=l;root.lang=l==='zh'?'zh-CN':'en';document.getElementById('lang').textContent=l==='zh'?'EN':'中文';
  const src='assets/video/poinfra_'+l+'.mp4';if(!vid.currentSrc.endsWith(src)){vid.querySelector('source').src=src;vid.load();}
- localStorage.setItem('poinfra-lang',l);}
+ sessionStorage.setItem('poinfra-lang',l);}
 function setTheme(t){root.dataset.theme=t;document.getElementById('theme').textContent=t==='dark'?'Light':'Dark';localStorage.setItem('poinfra-theme',t);}
 document.getElementById('lang').onclick=()=>setLang(root.dataset.lang==='zh'?'en':'zh');
 document.getElementById('theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
-setLang(new URLSearchParams(location.search).get('lang')||localStorage.getItem('poinfra-lang')||(navigator.language.startsWith('zh')?'zh':'en'));
+setLang(new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('poinfra-lang')||'en');
 setTheme(localStorage.getItem('poinfra-theme')||'light');
 
 // top bar
