@@ -7,7 +7,9 @@
 <meta name="description" content="POInfra brings together research on policy optimization for generative models: diffusion and flow policies, online reinforcement learning fine-tuning, and inference-time guidance and planning for robot control and multi-agent decision-making.">
 <meta property="og:title" content="POInfra: Policy Optimization for Generative Models">
 <meta property="og:description" content="Diffusion and flow policies, online RL fine-tuning, and inference-time guidance and planning for robots and multi-agent systems.">
-<meta property="og:image" content="assets/video/poster.jpg">
+<meta property="og:image" content="https://poinfra-ai.github.io/assets/video/poster.jpg">
+<meta property="og:url" content="https://poinfra-ai.github.io/">
+<link rel="canonical" href="https://poinfra-ai.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/avatar.png">
@@ -136,6 +138,18 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:12px;paddi
 .people .who a{color:var(--fg);border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
 .people .who a:hover{text-decoration:none;border-bottom-color:currentColor}
 
+.bibw{position:relative}
+pre.bib{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.55;overflow-x:auto;margin:12px 0 0;white-space:pre}
+.cp{position:absolute;top:10px;right:10px;font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--btn);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.cp:hover{color:var(--fg);border-color:var(--faint)}
+.bibs{border-top:1px solid var(--line);margin-top:12px}
+details.bibd{border-bottom:1px solid var(--line);padding:10px 2px}
+details.bibd summary{cursor:pointer;font-size:17px;display:flex;align-items:center;gap:10px;list-style:none}
+details.bibd summary::-webkit-details-marker{display:none}
+details.bibd summary:before{content:"+";font-family:"JetBrains Mono",monospace;color:var(--faint);width:14px}
+details.bibd[open] summary:before{content:"−"}
+details.bibd .bibw{margin-bottom:6px}
+
 footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 
 /* lightbox (in-page zoom) */
@@ -158,6 +172,7 @@ footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px
     <a href="#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
     <a href="#directions"><span class="en">Directions</span><span class="zh">方向</span></a>
     <a href="#start"><span class="en">Get started</span><span class="zh">上手</span></a>
+    <a href="#cite"><span class="en">Cite</span><span class="zh">引用</span></a>
   </nav>
   <div class="tg"><button id="lang">中文</button><button id="theme">Dark</button></div>
 </header>
@@ -286,14 +301,117 @@ footer{max-width:1120px;margin:80px auto 0;padding:26px 24px 46px;border-top:1px
   </table>
 <pre>git clone https://github.com/Guowei-Zou/d2ppo-release.git
 cd d2ppo-release</pre>
-  <p class="muted en">Each project documents its own dependencies, datasets, checkpoints and evaluation procedure. Please cite the papers corresponding to the methods you use; BibTeX entries are on each project page. For cross-project ideas, open an <a href="https://github.com/POInfra-AI/POInfra/issues">issue</a>.</p>
-  <p class="muted zh">各项目分别说明依赖、数据集、检查点和评估流程。使用相关方法时请引用对应论文，BibTeX 见各项目页。跨项目的想法欢迎提交 <a href="https://github.com/POInfra-AI/POInfra/issues">issue</a>。</p>
+  <p class="muted en">Each project documents its own dependencies, datasets, checkpoints and evaluation procedure. BibTeX entries for the framework and every method are in the <a href="#cite">citation</a> section. For cross-project ideas, open an <a href="https://github.com/POInfra-AI/POInfra/issues">issue</a>.</p>
+  <p class="muted zh">各项目分别说明依赖、数据集、检查点和评估流程。框架和各方法的 BibTeX 见下方<a href="#cite">引用</a>板块。跨项目的想法欢迎提交 <a href="https://github.com/POInfra-AI/POInfra/issues">issue</a>。</p>
 
   <div class="people">
     <img src="assets/avatar.png" alt="">
     <div><div class="muted" style="font-size:14px"><span class="en">Maintainer</span><span class="zh">维护者</span></div>
       <div class="who"><a href="https://guowei-zou.github.io/Guowei-Zou/">Guowei Zou</a></div>
       <div class="muted" style="font-size:15px"><span class="en">Sun Yat-sen University</span><span class="zh">中山大学</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="cite">
+  <div class="kicker"><span class="en">Citation</span><span class="zh">引用</span></div>
+  <h2 class="en">How to cite POInfra</h2><h2 class="zh">如何引用 POInfra</h2>
+  <p class="muted en">If POInfra helps your research, please cite the framework together with the papers of the methods you use.</p>
+  <p class="muted zh">如果 POInfra 对你的研究有帮助，请引用本框架，以及你所使用方法对应的论文。</p>
+  <div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@misc{zou2026poinfra,
+  title        = {{POInfra}: Policy Optimization for Generative Models},
+  author       = {Zou, Guowei and Wu, Hejun},
+  year         = {2026},
+  howpublished = {\url{https://github.com/POInfra-AI/POInfra}},
+  note         = {Project page: \url{https://poinfra-ai.github.io/}}
+}</pre></div>
+  <h3 style="margin-top:30px"><span class="en">Individual methods</span><span class="zh">各方法论文</span></h3>
+  <p class="muted en" style="font-size:15px">Published versions are listed together with their arXiv preprints.</p>
+  <p class="muted zh" style="font-size:15px">已发表的论文同时给出正式出版版本和 arXiv 预印本。</p>
+  <div class="bibs">
+<details class="bibd"><summary><b>D2PPO</b> <span class="badge acc">AAAI 2026</span></summary><div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@inproceedings{zou2026d2ppo,
+  title     = {D$^2${PPO}: Diffusion Policy Policy Optimization with Dispersive Loss},
+  author    = {Zou, Guowei and Li, Weibing and Wu, Hejun and Qian, Yukun and Wang, Yuhang and Wang, Haitao},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  volume    = {40},
+  number    = {22},
+  pages     = {18891--18899},
+  year      = {2026},
+  doi       = {10.48448/e05v-4059}
+}
+
+@misc{zou2025d2ppo,
+  title         = {D$^2${PPO}: Diffusion Policy Policy Optimization with Dispersive Loss},
+  author        = {Zou, Guowei and Li, Weibing and Wu, Hejun and Qian, Yukun and Wang, Yuhang and Wang, Haitao},
+  year          = {2025},
+  eprint        = {2508.02644},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}</pre></div></details>
+<details class="bibd"><summary><b>OGPO</b> <span class="badge acc">ACM MM 2026</span></summary><div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@inproceedings{zou2026ogpo,
+  title     = {{OGPO}: One-Step Generative Policy Optimization for Real-Time Robot Control},
+  author    = {Zou, Guowei and Wang, Haitao and Wu, Hejun and Qian, Yukun and Wang, Yuhang and Li, Weibing},
+  booktitle = {Proceedings of the 34th ACM International Conference on Multimedia},
+  series    = {MM &#x27;26},
+  pages     = {16410--16419},
+  year      = {2026},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3767308.3836384}
+}
+
+@misc{zou2026ogpoarxiv,
+  title         = {{OGPO}: One-Step Generative Policy Optimization for Real-Time Robot Control},
+  author        = {Zou, Guowei and Wang, Haitao and Wu, Hejun and Qian, Yukun and Wang, Yuhang and Li, Weibing},
+  year          = {2026},
+  eprint        = {2601.20701},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
+}</pre></div></details>
+<details class="bibd"><summary><b>DM1</b> <span class="badge">arXiv 2025</span></summary><div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@misc{zou2025dm1,
+  title         = {{DM1}: MeanFlow with Dispersive Regularization for 1-Step Robotic Manipulation},
+  author        = {Zou, Guowei and Wang, Haitao and Wu, Hejun and Qian, Yukun and Wang, Yuhang and Li, Weibing},
+  year          = {2025},
+  eprint        = {2510.07865},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
+}</pre></div></details>
+<details class="bibd"><summary><b>CoFlow</b> <span class="badge">arXiv 2026</span></summary><div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@misc{zou2026coflow,
+  title         = {{CoFlow}: Coordinated Few-Step Flow for Offline Multi-Agent Decision Making},
+  author        = {Zou, Guowei and Wang, Haitao and Zhang, Beiwen and Zhang, Boning and Wu, Hejun},
+  year          = {2026},
+  eprint        = {2605.01457},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}</pre></div></details>
+<details class="bibd"><summary><b>MA-FPPO</b> <span class="badge">arXiv 2026</span></summary><div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@misc{zou2026mafppo,
+  title         = {{MA-FPPO}: Multi-Agent Flow-Pretrained Policy Optimization},
+  author        = {Zou, Guowei and Chen, Haonan and Wang, Haitao and Zhang, Beiwen and Yan, Na and Wu, Hejun},
+  year          = {2026},
+  eprint        = {2609.32594},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}</pre></div></details>
+<details class="bibd"><summary><b>TeamFlowRL</b> <span class="badge">arXiv 2026</span></summary><div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@article{zou2026teamflowrl,
+  title   = {{TeamFlowRL}: Online Policy Optimization of Decentralized Flow Policies for Multi-Agent Coordination},
+  author  = {Zou, Guowei and Zhang, Beiwen and Wang, Haitao and Hong, Hong and Chen, Zhiquan and Wu, Hejun},
+  journal = {arXiv preprint arXiv:2611.32645},
+  year    = {2026}
+}</pre></div></details>
+<details class="bibd"><summary><b>G2MAF</b> <span class="badge">arXiv 2026</span></summary><div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@misc{zou2026g2maf,
+  title         = {{G2MAF}: Test-Time Gradient Guidance for Multi-Agent Flow Policies},
+  author        = {Zou, Guowei and Wang, Haitao and Wang, Guoxin and Chen, Zhiquan and Zhang, Beiwen and Wang, Guojie and Wu, Hejun},
+  year          = {2026},
+  eprint        = {2609.31286},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}</pre></div></details>
+<details class="bibd"><summary><b>MA-WAM</b> <span class="badge">arXiv 2026</span></summary><div class="bibw"><button class="cp" type="button"><span class="en">Copy</span><span class="zh">复制</span></button><pre class="bib">@misc{zou2026mawam,
+  title         = {{MA-WAM}: Multi-Agent World-Action Model for Test-Time Planning},
+  author        = {Zou, Guowei and Wang, Haitao and Wang, Guoxin and Zhang, Beiwen and Chen, Zhiquan and Wang, Guojie and Wu, Hejun},
+  year          = {2026},
+  eprint        = {2609.31281},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}</pre></div></details>
   </div>
 </section>
 
@@ -357,6 +475,9 @@ document.getElementById('lang').onclick=()=>setLang(root.dataset.lang==='zh'?'en
 document.getElementById('theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 setLang(new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('poinfra-lang')||'en');
 setTheme(localStorage.getItem('poinfra-theme')||'light');
+
+// copy BibTeX
+document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const t=b.parentElement.querySelector('pre').innerText;navigator.clipboard.writeText(t).then(()=>{const o=b.innerHTML;b.textContent=root.dataset.lang==='zh'?'已复制':'Copied';setTimeout(()=>b.innerHTML=o,1500);});});
 
 // top bar
 const bar=document.getElementById('bar');
